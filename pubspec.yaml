@@ -7,9 +7,7 @@ topics :
   - thermal
 
 environment:
-  sdk: ^3.5.3
-  flutter: '>=3.3.0'
-  
+  sdk: ^3.10.4
 
 dependencies:
   flutter:
