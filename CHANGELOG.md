@@ -1,3 +1,9 @@
+## 1.2.0
+
+* Compile Android with built-in Kotlin from the host's AGP 9 toolchain.
+* Require Flutter 3.47, Dart 3.13, and Java 17 for Android builds.
+* Exercise Pigeon engine registration for the receipt commands in the Android unit test.
+
 ## 1.0.0
 * First Release
 

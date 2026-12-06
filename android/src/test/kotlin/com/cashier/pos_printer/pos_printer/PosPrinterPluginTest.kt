@@ -1,28 +1,31 @@
 package com.cashier.pos_printer.pos_printer
 
 import com.cashier.pos_printer.PosPrinterPlugin
-import io.flutter.plugin.common.MethodCall
-import io.flutter.plugin.common.MethodChannel
-import kotlin.test.Test
-import org.mockito.Mockito
+import io.flutter.embedding.engine.plugins.FlutterPlugin
+import org.junit.Test
+import org.mockito.ArgumentMatchers.eq
+import org.mockito.ArgumentMatchers.isNotNull
+import org.mockito.Mockito.RETURNS_DEEP_STUBS
+import org.mockito.Mockito.inOrder
+import org.mockito.Mockito.mock
 
-/*
- * This demonstrates a simple unit test of the Kotlin portion of this plugin's implementation.
- *
- * Once you have built the plugin's example app, you can run these tests from the command
- * line by running `./gradlew testDebugUnitTest` in the `example/android/` directory, or
- * you can run them directly from IDEs that support JUnit such as Android Studio.
- */
+class PosPrinterPluginTest {
 
-internal class PosPrinterPluginTest {
-  @Test
-  fun onMethodCall_getPlatformVersion_returnsExpectedValue() {
-    val plugin = PosPrinterPlugin()
+    @Test
+    fun registersAndRemovesReceiptChannelsWithEngine() {
+        val binding = mock(FlutterPlugin.FlutterPluginBinding::class.java, RETURNS_DEEP_STUBS)
+        val messenger = binding.binaryMessenger
+        val plugin = PosPrinterPlugin()
 
-    val call = MethodCall("getPlatformVersion", null)
-    val mockResult: MethodChannel.Result = Mockito.mock(MethodChannel.Result::class.java)
-    plugin.onMethodCall(call, mockResult)
+        plugin.onAttachedToEngine(binding)
+        plugin.onDetachedFromEngine(binding)
 
-    Mockito.verify(mockResult).success("Android " + android.os.Build.VERSION.RELEASE)
-  }
+        val channels = listOf("getDeviceManufacture", "start", "printBitmap", "feedPaper", "release")
+        for (method in channels) {
+            val channel = "dev.flutter.pigeon.pos_printer.PosPrinter.$method"
+            val channelCalls = inOrder(messenger)
+            channelCalls.verify(messenger).setMessageHandler(eq(channel), isNotNull())
+            channelCalls.verify(messenger).setMessageHandler(channel, null)
+        }
+    }
 }

@@ -4,6 +4,10 @@
 
 A Flutter package that provides a unified interface for thermal printer operations across multiple POS device manufacturers including Telpo, Senraise, and Sunmi.
 
+## Android build requirements
+
+Use Flutter 3.47+, Android Gradle Plugin 9+, Java 17, and the Gradle version required by the host AGP. The host must enable built-in Kotlin. The module keeps Android API 23 as its minimum. Printer availability still depends on the device model and its vendor service.
+
 ## Features
 
 - Compatibility with multiple POS device manufacturers
