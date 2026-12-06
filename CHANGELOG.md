@@ -1,3 +1,7 @@
+## 1.2.1
+
+* Move the SUNMI ESC/POS Java utility to the standard Android Java source set.
+
 ## 1.2.0
 
 * Compile Android with built-in Kotlin from the host's AGP 9 toolchain.
